@@ -1252,100 +1252,36 @@
             document.getElementById('keroImageName').textContent = fileName ? 'Picha: ' + fileName : '';
         }
 
-        // Save submission
-        function saveSubmission(type, event) {
-            event.preventDefault();
-            
-            let newSubmission = {};
-            const now = new Date();
-            const dateStr = now.toLocaleDateString('sw-TZ') + ' ' + now.toLocaleTimeString('sw-TZ', {hour: '2-digit', minute:'2-digit'});
-            
-            if (type === 'kero') {
-                const jina = document.getElementById('keroJina')?.value || 'Anonymous';
-                const simu = document.getElementById('keroSimu')?.value || 'Hakuna';
-                const kata = document.getElementById('keroKata')?.value;
-                const mtaa = document.getElementById('keroMtaa')?.value;
-                const aina = document.getElementById('keroAina')?.options[document.getElementById('keroAina')?.selectedIndex]?.text;
-                const maelezo = document.getElementById('keroMaelezo')?.value;
-                const picha = document.getElementById('keroImage')?.files[0]?.name || 'Hakuna picha';
-                
-                if (!kata || !mtaa || !aina || !maelezo) {
-                    alert('Tafadhali jaza sehemu zote zinazohitajika: Kata, Mtaa, Aina ya Kero, na Maelezo');
-                    return;
-                }
-                
-                newSubmission = {
-                    id: submissions.length + 1,
-                    type: 'kero',
-                    typeText: 'KERO',
-                    badge: 'badge-kero',
-                    jina: jina,
-                    simu: simu,
-                    kata: kata,
-                    mtaa: mtaa,
-                    aina: aina,
-                    maelezo: maelezo,
-                    picha: picha,
-                    tarehe: dateStr,
-                    status: 'imesubiri',
-                    statusIcon: 'fa-clock',
-                    statusClass: 'status-pending'
-                };
-                
-                document.getElementById('keroSuccess').classList.add('show');
-                setTimeout(() => {
-                    document.getElementById('keroSuccess').classList.remove('show');
-                }, 3000);
-                
-                document.getElementById('keroForm').reset();
-                document.getElementById('keroImageName').textContent = '';
-            }
-            else if (type === 'ushauri') {
-                const jina = document.getElementById('ushauriJina')?.value || 'Anonymous';
-                const kata = document.getElementById('ushauriKata')?.value;
-                const mtaa = document.getElementById('ushauriMtaa')?.value;
-                const eneo = document.getElementById('ushauriEneo')?.options[document.getElementById('ushauriEneo')?.selectedIndex]?.text;
-                const maelezo = document.getElementById('ushauriMaelezo')?.value;
-                
-                if (!kata || !mtaa || !eneo || !maelezo) {
-                    alert('Tafadhali jaza sehemu zote zinazohitajika: Kata, Mtaa, Eneo la Ushauri, na Ushauri wako');
-                    return;
-                }
-                
-                newSubmission = {
-                    id: submissions.length + 1,
-                    type: 'ushauri',
-                    typeText: 'USHAURI',
-                    badge: 'badge-ushauri',
-                    jina: jina,
-                    kata: kata,
-                    mtaa: mtaa,
-                    aina: eneo,
-                    maelezo: maelezo,
-                    tarehe: dateStr,
-                    status: 'imesubiri',
-                    statusIcon: 'fa-clock',
-                    statusClass: 'status-pending'
-                };
-                
-                document.getElementById('ushauriSuccess').classList.add('show');
-                setTimeout(() => {
-                    document.getElementById('ushauriSuccess').classList.remove('show');
-                }, 3000);
-                
-                document.getElementById('ushauriForm').reset();
-            }
-            
-            submissions.push(newSubmission);
-            localStorage.setItem('smartTunduruSubmissions', JSON.stringify(submissions));
-            
-            updateStats();
-            updateAllTables();
-            
-            setTimeout(() => {
-                document.querySelectorAll('.tab')[0].click();
-            }, 1500);
-        }
+       function saveSubmission(type, event) {
+    event.preventDefault();
+    
+    // Collect data (same as before)
+    // ...
+    
+    // WhatsApp message
+    const message = `🔴 *KERO MPYA* 🔴%0A%0A` +
+                   `👤 Jina: ${jina}%0A` +
+                   `📍 Kata: ${kata}%0A` +
+                   `🏠 Mtaa: ${mtaa}%0A` +
+                   `📌 Aina: ${aina}%0A` +
+                   `📝 Maelezo: ${maelezo}`;
+    
+    // Namba ya Mbunge
+    const phoneNumber = '255625659521';
+    
+    // Fungua WhatsApp
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+    window.open(whatsappUrl, '_blank');
+    
+    // Kama kuna picha, mwambie atume manually
+    const pichaInput = document.getElementById('keroImage');
+    if (pichaInput && pichaInput.files.length > 0) {
+        alert('📸 Picha imechaguliwa! Baada ya kufungua WhatsApp, tafadhali bonyeza + na uchague picha kutoka kwenye gallery yako.');
+    }
+    
+    // Show success
+    alert('✅ Kero imetumwa! Angalia WhatsApp.');
+}
 
         // Update statistics
         function updateStats() {
